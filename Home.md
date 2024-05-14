@@ -1,0 +1,16 @@
+# 日程表示ページの表のロジック
+## DBからの取得
+まずはページ遷移の際にevent_noが与えられているので、event_infoテーブルに観にいく
+次にスケジュールの情報が見たいので、event_noを頼りにevent_data_infoテーブルに観にいく
+同時に参加者の情報が見たいので、同じくevent_noを頼りにevent_memberテーブルを見に行く
+
+最後に参加者の日程の回答状況を見たいので
+member_idとschedule_idを頼りにattend_member_infoテーブルを見に行く
+
+`これで全ての情報が揃った`
+
+## 表に反映する
+event_memberテーブルで取得できたmember_nameを使ってカラムを追加
+event_date_infoテーブルで取得できたschedule_nameを使ってレコードを追加
+attend_member_infoテーブルで取得できたmember_attendanceを使って、名前カラムのレコードを追加
+上記で取得できた情報をもとに◯△×のカラムでデータを集計して追加
